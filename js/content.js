@@ -13,8 +13,9 @@ export const CONFIG = {
   brand: 'quirq',
   // Where "Send" in the contact window drafts an email to. Confirm before launch.
   contactEmail: 'hello@quirq.dev',
-  // A Cal.com / Calendly link. Empty = "Book a Call" opens the contact window.
-  bookingUrl: '',
+  // A Cal.com / Calendly link, opened in a new tab. Empty = "Book a Call" opens the contact window.
+  // A `month` that has gone by is moved to the current month when the link opens.
+  bookingUrl: 'https://calendly.com/machinespeed-quirq/fit-check?month=2026-12',
   // YouTube video id for the intro card. Empty = "coming soon" placeholder.
   introVideoId: '',
   socials: [

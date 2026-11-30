@@ -520,11 +520,23 @@ function toggleLead(open = !body.classList.contains('lead-open')) {
 }
 $('#chatbot').addEventListener('click', () => toggleLead());
 lead.querySelector('[data-lead-close]').addEventListener('click', () => toggleLead(false));
+
+// The booking link, with a `month` that has gone by moved to this month.
+function bookingLink() {
+  const url = new URL(CONFIG.bookingUrl);
+  const month = new Date().toISOString().slice(0, 7);
+  if (url.searchParams.has('month') && url.searchParams.get('month') < month) url.searchParams.set('month', month);
+  return url.href;
+}
+// Real links too, so hover shows where they go and middle-click works.
+if (CONFIG.bookingUrl) {
+  document.querySelectorAll('a[data-book]').forEach((a) => Object.assign(a, { href: bookingLink(), target: '_blank', rel: 'noopener' }));
+}
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-book]');
   if (!b) return;
   e.preventDefault();
-  if (CONFIG.bookingUrl) window.open(CONFIG.bookingUrl, '_blank', 'noopener');
+  if (CONFIG.bookingUrl) window.open(bookingLink(), '_blank', 'noopener');
   else toggleLead(true);
 });
 setTimeout(() => { if (!body.classList.contains('lead-open')) $('.chatbot-badge').classList.add('show'); }, 6000);
