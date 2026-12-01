@@ -13,39 +13,21 @@ const body = document.body;
 
 // ---------------- static content ----------------
 $('#hero-eyebrow-text').textContent = CONFIG.eyebrow;
-$('#hero-lead').textContent = CONFIG.heroLead;
+$('#hero-title').textContent = CONFIG.headline;
 $('#hero-sub').textContent = CONFIG.heroSub;
-$('#built-for').innerHTML =
-  `<span class="bf-label">Built for</span><span class="bf-arrow">&rarr;</span>` +
-  CONFIG.builtFor.map((b) => `<span class="bf-item">${esc(b)}</span>`).join('<span class="bf-sep">&middot;</span>');
-
-$('#trust-label-text').textContent = CONFIG.stripLabel;
-const trustItems = CONFIG.strip.map((t) => `<span class="trust-logo"><i></i>${esc(t)}</span>`).join('');
-$('#trust-track').innerHTML = trustItems + trustItems; // duplicated for a seamless loop
+// One row per globe: its name, what it is, and a link that opens it.
+$('#parts').innerHTML = SECTIONS.map((s, i) => `
+  <li style="--c:${s.color}; --i:${i}">
+    <a class="part" href="#${s.id}">
+      <span class="part-dot" aria-hidden="true"></span>
+      <span class="part-text"><b>${esc(s.title)}</b><span>${esc(s.role || '')}</span></span>
+      <span class="part-go" aria-hidden="true">${svg('arrow')}</span>
+    </a>
+  </li>`).join('');
 
 $('#social-dock').innerHTML = CONFIG.socials
   .map((s) => `<a class="social-icon" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.label)}">${svg(s.id)}</a>`)
   .join('');
-
-// ---------------- hero rotator ----------------
-(function rotator() {
-  const el = $('#rot-text');
-  const words = CONFIG.rotator;
-  if (REDUCED) { el.textContent = words[0]; return; }
-  let w = 0, i = 0, del = false;
-  const caret = $('.hero-caret');
-  function step() {
-    const word = words[w];
-    i += del ? -1 : 1;
-    el.textContent = word.slice(0, i);
-    caret.classList.add('typing');
-    let wait = del ? 34 : 62 + Math.random() * 50;
-    if (!del && i === word.length) { del = true; wait = 2300; caret.classList.remove('typing'); }
-    else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 380; caret.classList.remove('typing'); }
-    setTimeout(step, wait);
-  }
-  setTimeout(step, 700);
-})();
 
 // ---------------- scene ----------------
 let scene = { focus() {}, home() {} };
@@ -75,7 +57,7 @@ function renderFallbackNav() {
 }
 
 // ---------------- routing ----------------
-// A globe with `href` opens that site in a new tab; the rest open their panel.
+// A globe with `href` opens that site in a new tab; the rest open their panel (or their one page).
 function select(id) {
   const sec = byId[id];
   if (sec && sec.href) return window.open(sec.href, '_blank', 'noopener');
@@ -261,8 +243,8 @@ function playSVG() {
 }
 
 function renderDetail(sec, it) {
-  if (it.ways) {
-    $('#detail').innerHTML = coworkerHTML(sec, it);
+  if (sec.page) {
+    $('#detail').innerHTML = productHTML(sec, it);
     $('#detail').scrollTop = 0;
     return;
   }
@@ -317,14 +299,14 @@ function renderDetail(sec, it) {
   if (it.readmeUrl) loadReadme(it);
 }
 
-// ---------------- xo-coworker: one page, two ways to run it ----------------
-function coworkerHTML(sec, it) {
+// ---------------- product page: what it is, why use it, how to use it ----------------
+function productHTML(sec, it) {
   const step = (st, i) => {
     const t = typeof st === 'string' ? { text: st } : st;
     return `<li class="way-step"><span class="way-num">${i + 1}</span><div class="way-step-body"><p>${t.text}</p>${
       t.code ? `<div class="way-code"><code>${esc(t.code)}</code><button type="button" class="way-copy" data-copy="${esc(t.code)}">Copy</button></div>` : ''}</div></li>`;
   };
-  const ways = it.ways.map((w) => `
+  const ways = (it.ways || []).map((w) => `
     <section class="way is-${w.id}">
       <header class="way-head">
         <span class="way-icon">${svg(w.icon)}</span>
@@ -335,29 +317,39 @@ function coworkerHTML(sec, it) {
       ${w.note ? `<p class="way-note">${w.note}</p>` : ''}
       <a class="way-cta" href="${esc(w.cta.href)}" target="_blank" rel="noopener">${esc(w.cta.label)} ${svg('ext')}</a>
     </section>`).join('');
-  const feats = it.features.map(([k, v], i) => `<div class="cw-feat" style="--i:${i}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
+  // Steps carry trusted HTML from content.js (bold UI names, links to the other globes).
+  const use = (it.use || []).map(([k, v], i) => `<li class="use-step" style="--i:${i}"><span class="use-num">${pad(i + 1)}</span><div><b>${esc(k)}</b><p>${v}</p></div></li>`).join('');
+  const why = (it.why || []).map(([k, v], i) => `<div class="why-card" style="--i:${i}"><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join('');
+  const gallery = (it.gallery || []).map((g, i) => `<button type="button" class="cw-shot" data-shot="${esc(g.src)}" style="--i:${i}" aria-label="Enlarge: ${esc(g.title)}">
+        <img src="${esc(g.src)}" alt="${esc(it.title)}: ${esc(g.title)}" loading="lazy" />
+        <span class="cw-shot-cap"><b>${esc(g.title)}</b><span>${esc(g.caption)}</span></span>
+      </button>`).join('');
+  const actions = (it.actions || []).map((a) => {
+    const ext = /^https?:/.test(a.href);
+    return `<a class="cw-btn${a.primary ? ' is-primary' : ''}" href="${esc(a.href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${
+      a.icon ? svg(a.icon) + ' ' : ''}${esc(a.label)} ${ext ? svg('ext') : a.primary ? svg('arrow') : ''}</a>`;
+  }).join('');
   return `
     <div class="detail-inner cw">
       <a class="detail-back" href="#">&larr; Back to XO</a>
       <div class="cw-hero">
         <div class="detail-eyebrow">${esc(it.eyebrow)}</div>
         <h1 class="detail-title">${esc(it.title)}</h1>
+        ${it.tagline ? `<p class="cw-tagline">${esc(it.tagline)}</p>` : ''}
         <p class="cw-lede">${esc(it.lede)}</p>
-        <div class="cw-actions">
-          <a class="cw-btn is-primary" href="#run">Run it ${svg('arrow')}</a>
-          <a class="cw-btn" href="${esc(it.repo)}" target="_blank" rel="noopener">${svg('github')} sharmasuraj0123/xo-coworker</a>
-        </div>
+        ${actions ? `<div class="cw-actions">${actions}</div>` : ''}
       </div>
       ${it.shot ? `<button type="button" class="cw-frame" data-shot="${esc(it.shot.src)}" aria-label="Enlarge screenshot">
         <span class="stage-bar"><i></i><i></i><i></i><span class="stage-url">${esc(it.shot.url)}</span></span>
-        <img src="${esc(it.shot.src)}" alt="xo-coworker" />
+        <img src="${esc(it.shot.src)}" alt="${esc(it.shot.alt || `${it.title} screenshot`)}" />
       </button>` : ''}
-      <h2 class="cw-h" id="run">Two ways to run it</h2>
-      <p class="cw-p">Same workspace either way. The cloud is quickest; local keeps everything on your machine.</p>
-      <div class="ways">${ways}</div>
-      <h2 class="cw-h">What's inside</h2>
-      <div class="cw-feats">${feats}</div>
-      <p class="cw-warn">${svg('eye')}<span>${esc(it.warning)}</span></p>
+      ${why ? `<h2 class="cw-h" id="why">Why use it</h2><div class="why">${why}</div>` : ''}
+      ${gallery ? `<h2 class="cw-h">A closer look</h2><div class="cw-shots">${gallery}</div>` : ''}
+      ${use ? `<h2 class="cw-h" id="use">How to use it</h2><ol class="use-steps">${use}</ol>` : ''}
+      ${ways ? `<h2 class="cw-h" id="run">${esc(it.waysTitle || 'Get it running')}</h2>
+      ${it.waysIntro ? `<p class="cw-p">${esc(it.waysIntro)}</p>` : ''}
+      <div class="ways">${ways}</div>` : ''}
+      ${it.warning ? `<p class="cw-warn">${svg('eye')}<span>${esc(it.warning)}</span></p>` : ''}
     </div>`;
 }
 
@@ -510,8 +502,9 @@ panel.addEventListener('click', (e) => {
     });
     return;
   }
-  const jump = e.target.closest('a[href="#run"]');
-  if (jump) { e.preventDefault(); $('#run')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); return; }
+  // In-page jumps on a product page ("Get it running", "How to use it").
+  const jump = e.target.closest('a[href="#run"], a[href="#use"]');
+  if (jump) { e.preventDefault(); $(jump.getAttribute('href'))?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); return; }
   const play = e.target.closest('[data-play]');
   if (play) return openApp(play.dataset.play, $('.detail-title')?.textContent);
   const shot = e.target.closest('[data-shot]');
@@ -573,7 +566,6 @@ function closeModal() {
   setTimeout(() => ($('#modal-media').innerHTML = ''), 300);
 }
 modal.addEventListener('click', (e) => { if (e.target.closest('[data-modal-close]')) closeModal(); });
-$('[data-intro]').addEventListener('click', () => openVideo(CONFIG.introVideoId, `How ${CONFIG.brand} works`));
 
 // ---------------- contact window ----------------
 const lead = $('#lead-window');

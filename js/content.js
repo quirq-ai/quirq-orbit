@@ -69,21 +69,17 @@ export const SECTIONS = [
 
   // ----------------------------------------------------------------
   {
-    id: 'products',
-    label: 'Products',
-    title: 'Products',
-    color: '#3ddbd9',
-    icon: 'spark',
-    size: 0.5,
-    intro: 'Products we build and run ourselves. Open one to walk through it right here, without leaving the page.',
-    items: [
-      {
-        // `site` is a copy of the product's site inside this repo (products/xo/), opened full-screen at #products/xo.
-        slug: 'xo', title: 'XO', tag: 'Workspaces for AI agents', kind: 'Platform', year: '2026',
-        site: 'products/xo/', poster: 'assets/products/xo.jpg', video: 'assets/products/xo.mp4',
-        summary: 'A containerized workspace for AI agents, and the platform that launches and manages many of them.',
-      },
-    ],
+    // XO, our product, is a globe of its own. A globe with `site` skips the panel: clicking it opens
+    // that site full-screen at #xo. The site is a copy inside this repo (products/xo/).
+    id: 'xo',
+    label: 'XO',
+    title: 'XO',
+    tag: 'Workspaces for AI agents',
+    color: '#83d63a',
+    icon: 'xo',
+    size: 0.56,
+    site: 'products/xo/',
+    items: [],
   },
   // ----------------------------------------------------------------
   {

@@ -111,6 +111,24 @@ export function drawIcon(ctx, id, S) {
       ctx.fill();
       break;
     }
+    case 'planet': {
+      // a ringed planet: XO Space, the engine
+      ctx.beginPath();
+      ctx.arc(128, 128, 64, 0, Math.PI * 2);
+      ctx.fill();
+      // a gap where the ring crosses in front, then the ring itself
+      knockout(ctx, () => {
+        ctx.lineWidth = 34;
+        ctx.beginPath();
+        ctx.ellipse(128, 128, 116, 34, -0.38, 0, Math.PI);
+        ctx.stroke();
+      });
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.ellipse(128, 128, 116, 34, -0.38, 0, Math.PI * 2);
+      ctx.stroke();
+      break;
+    }
     case 'laptop': {
       // a laptop: XO Space on your machine
       roundRect(ctx, 46, 52, 164, 112, 14);

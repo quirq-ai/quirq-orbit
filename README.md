@@ -1,6 +1,6 @@
 # quirq-orbit
 
-The quirq site: an outcome-based software agency. Orbiting dot-pattern globes are the navigation (Work, Solutions, Process, Research, Notes), each opening a slide-in panel with a list and detail view. Plain HTML, CSS and JS with Three.js from a CDN. No build step. Sibling of `xo-orbit`.
+The quirq site: an outcome-based software agency. Orbiting dot-pattern globes are the navigation (Work, XO, Process, Research, Notes): most open a slide-in panel with a list and detail view; XO opens its own site. Plain HTML, CSS and JS with Three.js from a CDN. No build step. Sibling of `xo-orbit`.
 
 ## Run
 
@@ -66,15 +66,14 @@ cd tools/import-quirq && ./fetch.sh && python3 gen.py ../../js
 
 News items link out to xo.builders. The Levanto study video streams from quirq.ai.
 
-## Products: the XO page
+## XO: its own globe
 
-The Products globe lists quirq's products. XO opens full-screen at `#products/xo`: a copy of the XO site that lives in this repo at `products/xo/` (same origin, no link to another site). It has two globes, set in `products/xo/js/content.js`:
+XO is a globe of its own on quirq (a section with `site` in `js/content.js`). Clicking it opens the XO site full-screen at `#xo`: a copy that lives in this repo at `products/xo/` (same origin, no link to another site). Old `#products/xo` links redirect there.
 
-- **xo-swarm**: opens the platform, app.xo.builders, in a new tab (a section with `href`).
-- **xo-coworker**: one page on running it in the cloud (XO Cloud) or on your machine (XO Space plus github.com/sharmasuraj0123/xo-coworker) (a section with `page: true`). Screenshots are in `products/xo/assets/coworker/`, from the XO docs.
+The XO site explains XO's three parts. Each is a globe and a row in the hero list, set in `products/xo/js/content.js`, and each opens one page (`page: true`) that answers the reader's three questions in order: what it is, why they would use it, and how to use it.
 
-Re-record the Products card after changing the XO page (with the site served on 8497):
+- **xo-swarm**: background agents in the cloud at app.xo.builders, picked up later from your laptop. Screenshots in `products/xo/assets/swarm/`, from a signed-in account, cropped above the account menu so no email shows.
+- **xo-coworker**: one app for every project, where each task becomes an organized thread (github.com/sharmasuraj0123/xo-coworker). Screenshots in `products/xo/assets/coworker/`, from a throwaway XO Space with sample projects.
+- **xo-space**: the engine underneath, every coding agent on one screen (github.com/quirq-ai/xo-space). Screenshots in `products/xo/assets/space/`, from the same throwaway Space.
 
-```bash
-cd tools/import-quirq && NO_SPLASH=1 node capture.mjs ../../assets/products xo=http://localhost:8497/products/xo/
-```
+A page takes `eyebrow`, `tagline` (the promise in one line), `lede` (what it is), `actions` and `shot`; `why` (the reader's benefits) and `gallery`; then `use` (how to use it), `ways` (how to get it running) and `warning`. All but the lede are optional. Write for the reader: say what they get, not which buttons exist. Never take screenshots of a real workspace: XO Space's Agents page reads every agent session on the machine.
