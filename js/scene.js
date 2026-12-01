@@ -491,10 +491,13 @@ export function createScene({ canvas, labelsEl, sections, onSelect }) {
   }
   tick();
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) cancelAnimationFrame(raf);
-    else { clock.getDelta(); tick(); }
-  });
+  // Paused while a product subpage covers the scene, and while the tab is hidden.
+  let paused = false;
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const start = () => { if (!raf && !paused && !document.hidden) { clock.getDelta(); tick(); } };
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  const pause = () => { paused = true; stop(); };
+  const resume = () => { paused = false; start(); };
 
-  return { focus, home };
+  return { focus, home, pause, resume };
 }

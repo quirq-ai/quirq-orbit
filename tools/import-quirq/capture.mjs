@@ -74,7 +74,7 @@ async function capture(slug, url) {
       return /^\\s*(begin|start|enter|play|explore|launch)\\b/i.test(e.textContent || '') && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight;
     });
     if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()` })).result.result.value;
-  if (btn) {
+  if (btn && !process.env.NO_SPLASH) { // NO_SPLASH=1 for sites whose "Explore" button is navigation, not a splash
     for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
       await c.send('Input.dispatchMouseEvent', { type, x: btn.x, y: btn.y, button: 'left', clickCount: 1 });
     }

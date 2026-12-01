@@ -10,7 +10,7 @@
   --brand-ink: #ffffff;      /* text on blue */
 
   --c-work: #4d8dff;       /* electric blue */
-  --c-solutions: #3ddbd9;  /* aqua */
+  --c-products: #3ddbd9;  /* aqua */
   --c-process: #a78bfa;    /* violet */
   --c-research: #ffb547;   /* amber */
   --c-notes: #ff7aa8;      /* rose */
@@ -1091,3 +1091,33 @@ body.detail-open .industry-icon.is-step { font-size: 16px; }
 
 /* the logo stays clickable above the panel, so mobile article pages start below it */
 @media (max-width: 820px) { body.detail-open .detail-inner { padding-top: 92px; } }
+
+/* ---------- product subpage: a product's own site, full-screen, at #products/<slug> ---------- */
+.subsite {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column;
+  background: #000; opacity: 0; pointer-events: none; transform: scale(0.985);
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+body.site-open .subsite { opacity: 1; pointer-events: auto; transform: none; }
+.subsite-bar {
+  flex: 0 0 44px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-faint);
+}
+.subsite-back {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
+  border: 1px solid var(--line-strong); color: var(--ink-soft); transition: color 0.2s, border-color 0.2s;
+}
+.subsite-back:hover { color: var(--ink); border-color: var(--section); }
+.subsite-back svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.subsite-crumb { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+.subsite-crumb a { color: var(--ink-faint); text-decoration: none; transition: color 0.2s; }
+.subsite-crumb a:hover { color: var(--ink); }
+.subsite-crumb i { font-style: normal; opacity: 0.45; }
+.subsite-crumb b { color: var(--ink); font-weight: 600; }
+.subsite-tag { margin-left: auto; color: var(--section); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subsite-body { position: relative; flex: 1; }
+.subsite-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; opacity: 0; transition: opacity 0.4s; }
+.subsite-body iframe.loaded { opacity: 1; }
+.subsite-loading { position: absolute; inset: 0; display: grid; place-items: center; font: 500 12px var(--font-mono); color: var(--ink-faint); }
+@media (max-width: 640px) { .subsite-tag { display: none; } }

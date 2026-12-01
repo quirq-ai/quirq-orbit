@@ -92,8 +92,52 @@ function route() {
   const item = slug ? sec.items.find((x) => x.slug === slug) : null;
   if (current.section !== sec.id) current.cat = sec.defaultCat || 'all';
   current.section = sec.id;
+  // A product with its own site opens that site full-screen, over the list.
+  if (item && item.site) {
+    current.item = null;
+    openPanel(sec, null);
+    return openSite(sec, item);
+  }
   current.item = item ? item.slug : null;
+  closeSite();
   openPanel(sec, item);
+}
+
+// ---------------- product subpage ----------------
+// The product's site is a copy inside this repo (e.g. products/xo/), loaded same-origin in a frame.
+const subsite = $('#subsite');
+const frame = $('#subsite-frame');
+frame.addEventListener('load', () => {
+  if (!frame.getAttribute('src')) return;
+  frame.classList.add('loaded');
+  $('#subsite-loading').hidden = true;
+});
+function openSite(sec, it) {
+  subsite.style.setProperty('--section', sec.color);
+  $('#subsite-name').textContent = it.title;
+  $('#subsite-tag').textContent = it.tag || '';
+  frame.title = it.title;
+  if (frame.getAttribute('src') !== it.site) {
+    frame.classList.remove('loaded');
+    $('#subsite-loading').hidden = false;
+    $('#subsite-loading').textContent = `Loading ${it.title}...`;
+    frame.setAttribute('src', it.site);
+  }
+  subsite.setAttribute('aria-hidden', 'false');
+  body.classList.add('site-open');
+  scene.pause?.();
+}
+function closeSite() {
+  if (!body.classList.contains('site-open')) return;
+  body.classList.remove('site-open');
+  subsite.setAttribute('aria-hidden', 'true');
+  scene.resume?.();
+  // Drop the frame once the fade is done, so the product's own 3D scene stops too.
+  setTimeout(() => {
+    if (body.classList.contains('site-open')) return;
+    frame.removeAttribute('src');
+    frame.classList.remove('loaded');
+  }, 400);
 }
 
 // ---------------- panel ----------------
@@ -112,6 +156,7 @@ function openPanel(sec, item) {
 }
 
 function closePanel() {
+  closeSite();
   current = { section: null, item: null, cat: 'all' };
   body.classList.remove('panel-open', 'detail-open');
   panel.setAttribute('aria-hidden', 'true');
@@ -183,6 +228,12 @@ function cardHTML(sec, it, i, layout) {
 // An `image` field on an item replaces it with a real screenshot.
 function thumbHTML(sec, it, variant = '') {
   const cls = `card-thumb ${variant ? 'card-thumb-' + variant : ''}`;
+  if (it.site && it.poster) {
+    return `<span class="${cls} shot-thumb">
+      <img class="shot-img" src="${esc(it.poster)}" alt="" loading="lazy" />
+      ${it.video ? `<video class="shot-video" data-src="${esc(it.video)}" muted loop playsinline preload="none"></video>` : ''}
+      <span class="live-badge"><i></i>Opens here</span></span>`;
+  }
   if (it.phase && it.poster && variant !== 'hero') {
     const live = it.demo ? `<span class="live-badge"><i></i>Live</span>` : `<span class="live-badge is-shots">${it.gallery.length || 1} screens</span>`;
     return `<span class="${cls} shot-thumb">
@@ -454,6 +505,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (body.classList.contains('modal-open')) return closeModal();
   if (body.classList.contains('lead-open')) return toggleLead(false);
+  if (body.classList.contains('site-open')) return go(current.section);
   if (current.item) return go(current.section);
   if (current.section) return go('');
 });
