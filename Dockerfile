@@ -7,4 +7,6 @@ COPY index.html /srv/
 COPY css /srv/css
 COPY js /srv/js
 COPY assets /srv/assets
+# The XO globe opens the XO site, which lives here.
+COPY products /srv/products
 EXPOSE 3000

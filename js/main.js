@@ -87,17 +87,22 @@ let current = { section: null, item: null, cat: 'all' };
 
 function route() {
   const [sid, slug] = location.hash.replace(/^#/, '').split('/');
+  // XO used to live under a Products globe; keep old links working.
+  if (sid === 'products') {
+    history.replaceState(null, '', slug === 'xo' ? '#xo' : location.pathname + location.search);
+    return route();
+  }
   const sec = byId[sid];
   if (!sec) return closePanel();
+  // A globe with its own site opens that site full-screen, with no panel.
+  if (sec.site) {
+    if (current.section) closePanel();
+    scene.focus(sec.id);
+    return openSite(sec, sec);
+  }
   const item = slug ? sec.items.find((x) => x.slug === slug) : null;
   if (current.section !== sec.id) current.cat = sec.defaultCat || 'all';
   current.section = sec.id;
-  // A product with its own site opens that site full-screen, over the list.
-  if (item && item.site) {
-    current.item = null;
-    openPanel(sec, null);
-    return openSite(sec, item);
-  }
   current.item = item ? item.slug : null;
   closeSite();
   openPanel(sec, item);
