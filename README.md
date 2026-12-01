@@ -65,3 +65,16 @@ cd tools/import-quirq && ./fetch.sh && python3 gen.py ../../js
 ```
 
 News items link out to xo.builders. The Levanto study video streams from quirq.ai.
+
+## Products: the XO page
+
+The Products globe lists quirq's products. XO opens full-screen at `#products/xo`: a copy of the XO site that lives in this repo at `products/xo/` (same origin, no link to another site). It has two globes, set in `products/xo/js/content.js`:
+
+- **xo-swarm**: opens the platform, app.xo.builders, in a new tab (a section with `href`).
+- **xo-coworker**: one page on running it in the cloud (XO Cloud) or on your machine (XO Space plus github.com/sharmasuraj0123/xo-coworker) (a section with `page: true`). Screenshots are in `products/xo/assets/coworker/`, from the XO docs.
+
+Re-record the Products card after changing the XO page (with the site served on 8497):
+
+```bash
+cd tools/import-quirq && NO_SPLASH=1 node capture.mjs ../../assets/products xo=http://localhost:8497/products/xo/
+```

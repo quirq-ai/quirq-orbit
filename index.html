@@ -41,7 +41,7 @@
       <span class="hero-rotator"><span class="rot-text" id="rot-text"></span><span class="hero-caret" aria-hidden="true"></span></span>
     </h1>
     <p class="hero-sub" id="hero-sub"></p>
-    <a class="btn-primary" href="#solutions">See what you can buy</a>
+    <a class="btn-primary" href="#products">See our products</a>
     <div class="built-for" id="built-for"></div>
   </section>
 
@@ -105,6 +105,19 @@
       <div class="modal-media" id="modal-media"></div>
     </div>
   </div>
+
+  <!-- ============ PRODUCT SUBPAGE ============ -->
+  <!-- A product's site, copied into this repo (products/<slug>/), shown full-screen at #products/<slug>. -->
+  <section class="subsite" id="subsite" aria-hidden="true">
+    <div class="subsite-bar">
+      <a class="subsite-back" href="#products" aria-label="Back to products">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      </a>
+      <span class="subsite-crumb"><a href="#" data-home>quirq</a><i>/</i><a href="#products">Products</a><i>/</i><b id="subsite-name"></b></span>
+      <span class="subsite-tag" id="subsite-tag"></span>
+    </div>
+    <div class="subsite-body"><span class="subsite-loading" id="subsite-loading">Loading...</span><iframe id="subsite-frame" title="Product"></iframe></div>
+  </section>
 
   <!-- ============ LEAD CHAT ============ -->
   <button class="chatbot" type="button" id="chatbot" aria-label="Tell us the result you want">

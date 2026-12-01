@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>XO Labs | Workspaces for AI agents</title>
+  <meta name="description" content="XO Labs builds containerized workspaces for AI agents, and the platform to launch and manage them anywhere." />
+  <meta name="theme-color" content="#030705" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Interactive globes. Drag to explore, click a globe to open a section."></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div id="labels" class="labels"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a class="logo" href="#" data-home aria-label="XO Labs home">
+      <img src="assets/xo-logo.svg" alt="" width="46" height="46" />
+      <span class="logo-word">XO&nbsp;LABS</span>
+    </a>
+    <div class="nav-right">
+      <span class="nav-meta"><i class="dot"></i>Open for new builds</span>
+      <a class="btn-cta" href="#" data-book>Book a Call <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-eyebrow"><span class="eyebrow-line"></span><span id="hero-eyebrow-text"></span></div>
+    <h1 class="hero-headline" id="hero-title">
+      <span class="hero-lead" id="hero-lead"></span><br />
+      <span class="hero-rotator"><span class="rot-text" id="rot-text"></span><span class="hero-caret" aria-hidden="true"></span></span>
+    </h1>
+    <p class="hero-sub" id="hero-sub"></p>
+    <a class="btn-primary" href="#xo-coworker">Run xo-coworker</a>
+    <div class="built-for" id="built-for"></div>
+  </section>
+
+  <!-- ============ INTRO CARD ============ -->
+  <button class="intro-card" type="button" data-intro aria-label="Watch the intro">
+    <span class="intro-inner">
+      <span class="intro-copy">
+        <span class="intro-tag">WHO WE ARE</span>
+        <span class="intro-hi">Hi, we're</span>
+        <span class="intro-name">XO&nbsp;Labs</span>
+        <span class="intro-line">We build workspaces for AI agents.</span>
+      </span>
+      <span class="intro-art" aria-hidden="true">
+        <svg viewBox="0 0 160 130">
+          <defs>
+            <radialGradient id="introGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#83d63a" stop-opacity=".35" />
+              <stop offset="100%" stop-color="#83d63a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="92" cy="64" r="58" fill="url(#introGlow)" />
+          <ellipse cx="92" cy="64" rx="62" ry="20" fill="none" stroke="#0b1a08" stroke-opacity=".25" stroke-dasharray="3 5" />
+          <circle cx="92" cy="64" r="34" fill="#0d160b" />
+          <g transform="translate(63 37) scale(.116)" fill="none" stroke-width="22" stroke-miterlimit="10">
+            <polyline stroke="#fff" points="36.99 165.84 118.47 247.31 31.16 334.61" />
+            <polyline stroke="#83d63a" points="328.12 165.06 246.65 246.53 333.95 333.84" />
+            <polyline stroke="#83d63a" points="380.51 165.06 461.99 246.53 374.68 333.84" />
+            <polyline stroke="#fff" points="244.91 165.84 163.44 247.31 250.74 334.61" />
+          </g>
+          <circle cx="32" cy="50" r="5" fill="#38d6c5" />
+          <circle cx="150" cy="40" r="4" fill="#ffb547" />
+          <circle cx="140" cy="102" r="6" fill="#a78bfa" />
+          <path d="M22 98 l4 -9 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4z" fill="#0d160b" />
+        </svg>
+      </span>
+      <span class="intro-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+    </span>
+    <span class="intro-pill">WATCH THE INTRO</span>
+  </button>
+
+  <!-- ============ SIDE BITS ============ -->
+  <div class="drag-hint" aria-hidden="true">Drag to explore &middot; Click a globe</div>
+
+  <div class="clients-strip">
+    <div class="trust-pill">
+      <span class="trust-label"><i class="trust-dash"></i><span id="trust-label-text"></span></span>
+      <div class="trust-window"><div class="trust-track" id="trust-track"></div></div>
+    </div>
+  </div>
+
+  <nav class="social-dock" id="social-dock" aria-label="Social links"></nav>
+
+  <!-- ============ PANEL ============ -->
+  <aside class="panel" id="panel" aria-hidden="true">
+    <div class="panel-inner">
+      <div class="panel-list">
+        <header class="panel-header">
+          <button class="close-btn" type="button" data-close aria-label="Close panel">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <div class="panel-titlebar">
+            <h2 class="panel-title" id="panel-title"></h2>
+            <span class="panel-count" id="panel-count"></span>
+          </div>
+        </header>
+        <div class="panel-scroll" id="panel-scroll">
+          <div class="panel-intro" id="panel-intro"></div>
+          <div class="cat-tabs" id="cat-tabs"></div>
+          <div class="cards" id="cards"></div>
+        </div>
+      </div>
+      <article class="detail" id="detail"></article>
+    </div>
+  </aside>
+
+  <!-- ============ VIDEO MODAL ============ -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-box">
+      <button class="close-btn modal-close" type="button" data-modal-close aria-label="Close video">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div class="modal-media" id="modal-media"></div>
+    </div>
+  </div>
+
+  <!-- ============ LEAD CHAT ============ -->
+  <button class="chatbot" type="button" id="chatbot" aria-label="Start a project">
+    <svg class="icon-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h-.5A1 1 0 0 1 4 15z" /></svg>
+    <svg class="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    <span class="chatbot-badge">1</span>
+  </button>
+
+  <section class="lead-window" id="lead-window" aria-hidden="true" aria-label="Contact form">
+    <header class="lead-header">
+      <span class="lead-avatar"><img src="assets/xo-logo.svg" alt="" /></span>
+      <span class="lead-header-info">
+        <span class="lead-header-name">XO Labs</span>
+        <span class="lead-header-sub"><i class="dot"></i>We reply within 24 hours</span>
+      </span>
+      <button class="lead-header-close" type="button" data-lead-close aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+    <form class="lead-body" id="lead-form" novalidate>
+      <div class="lead-step">
+        <p class="lead-intro">Let's talk about your project.</p>
+        <p class="lead-lead">Two quick fields. We reply within 24 hours.</p>
+        <label class="lead-field">
+          <span>Email <em>* required</em></span>
+          <input type="email" name="email" placeholder="you@company.com" autocomplete="email" />
+          <small class="err-text">Add a valid email so we can reply.</small>
+        </label>
+        <label class="lead-field">
+          <span>What do you want to build? <em>* required</em></span>
+          <textarea name="brief" rows="3" placeholder="An agent workspace for our support team..."></textarea>
+          <small class="err-text">A sentence or two is plenty.</small>
+        </label>
+        <div class="lead-pills" id="lead-pills"></div>
+        <div class="lead-actions">
+          <button class="lead-btn primary" type="submit">Send <span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </div>
+      <div class="lead-success">
+        <span class="lead-success-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+        <p class="lead-success-title">Your email draft is ready.</p>
+        <p class="lead-success-msg">Hit send in your mail app and we'll get back to you within 24 hours.</p>
+        <button class="lead-restart" type="button" data-lead-restart>Start over</button>
+      </div>
+    </form>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -34,10 +34,10 @@ export const CONFIG = {
   heroSub:
     'Pick a result, like customers tracking their orders online. We fix the price and the date up front, agents do the work, every checklist item is checked on a live preview, and a named engineer signs off before you see it.',
   builtFor: ['Founders', 'Operators', 'E-commerce', 'SaaS teams', 'Agencies'],
-  stripLabel: 'The deal',
+  stripLabel: 'Built with',
   strip: [
-    'Fixed price', 'Fixed date', 'The checklist is the contract', 'Checks on a live preview',
-    'Named engineer sign-off', 'Every question has a default', 'Silence accepts', 'quirq remembers', 'No hourly billing',
+    'Claude Code', 'Codex', 'OpenClaw', 'Next.js', 'FastAPI', 'Tauri',
+    'Vercel', 'Docker', 'Coder', 'Clerk', 'Postgres', 'Qdrant', 'Three.js',
   ],
   leadTopics: ['A fixed-price result', 'Something custom', 'Not sure yet'],
 };
@@ -69,59 +69,22 @@ export const SECTIONS = [
 
   // ----------------------------------------------------------------
   {
-    id: 'solutions',
-    label: 'Solutions',
-    title: 'Solutions',
+    id: 'products',
+    label: 'Products',
+    title: 'Products',
     color: '#3ddbd9',
     icon: 'spark',
     size: 0.5,
-    layout: 'tiles',
-    intro: 'Results you can buy at a fixed price and date. Each one comes with the checklist that defines done.',
+    intro: 'Products we build and run ourselves. Open one to walk through it right here, without leaving the page.',
     items: [
       {
-        slug: 'order-tracking', icon: 'cart', title: 'Order tracking', sub: 'Customers see where every order is',
-        stack: ['Fixed price', 'Fixed date'],
-        checks: ['Lookup by order number and email', 'Live status', 'Emails at every change', 'Works on phones'],
-        body: ['Fewer "where is my order" emails. Customers check status themselves, and your team updates it in one place.'],
-      },
-      {
-        slug: 'customer-portal', icon: 'portal', title: 'Customer portal', sub: 'Self-serve accounts, invoices and plans',
-        stack: ['Fixed price', 'Fixed date'],
-        checks: ['Email sign-in', 'Invoice downloads', 'Plan changes', 'Support requests in the portal'],
-        body: ['Customers handle their own account. Support handles the questions that need a person.'],
-      },
-      {
-        slug: 'subscriptions', icon: 'repeat', title: 'Subscribe and save', sub: 'Repeat orders on a schedule',
-        stack: ['Fixed price', 'Fixed date'],
-        checks: ['Subscribe from a product page', 'Choose and change frequency', 'One-click skip or cancel', 'Discount on every repeat'],
-        body: ['Turn one-off buyers into regulars, with the controls customers expect.'],
-      },
-      {
-        slug: 'booking', icon: 'calendar', title: 'Booking and scheduling', sub: 'Customers book, reschedule and get reminders',
-        stack: ['Fixed price', 'Fixed date'],
-        checks: ['Live availability', 'Reschedule without a call', 'Reminders before each booking', 'Staff calendar sync'],
-        body: ['Bookings that run themselves, from the first slot to the reminder the day before.'],
-      },
-      {
-        slug: 'reporting', icon: 'chart', title: 'Reporting dashboard', sub: 'The numbers you check, in one place',
-        stack: ['Fixed price', 'Fixed date'],
-        checks: ['Your sources connected', 'Daily refresh', 'Shareable links', 'Alerts when a number moves'],
-        body: ['Stop assembling the weekly report by hand. Agree the numbers, and they arrive on their own.'],
-      },
-      {
-        slug: 'integrations', icon: 'plug', title: 'Integrations', sub: 'Your tools talking to each other',
-        stack: ['Fixed price', 'Fixed date'],
-        checks: ['Agreed systems connected', 'Errors reported, never dropped', 'A log of every sync'],
-        body: ['Connect the systems you already use, with a checklist that says exactly what moves where.'],
-      },
-      {
-        slug: 'custom', icon: 'spark', title: 'Something else', sub: 'Describe the result, we scope the checklist',
-        stack: ['Fixed price', 'Fixed date'],
-        body: ['Not on the list? Describe the result you want. You get a prototype, a checklist, a price and a date before you commit to anything.'],
+        // `site` is a copy of the product's site inside this repo (products/xo/), opened full-screen at #products/xo.
+        slug: 'xo', title: 'XO', tag: 'Workspaces for AI agents', kind: 'Platform', year: '2026',
+        site: 'products/xo/', poster: 'assets/products/xo.jpg', video: 'assets/products/xo.mp4',
+        summary: 'A containerized workspace for AI agents, and the platform that launches and manages many of them.',
       },
     ],
   },
-
   // ----------------------------------------------------------------
   {
     id: 'process',
